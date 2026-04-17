@@ -1,0 +1,51 @@
+#+TITLE: Chatbots and Agents Demonstration
+#+AUTHOR: mgadhvi
+#+DESCRIPTION: A demonstration of Agentic AI vs. standard Chatbots using Gemini
+
+* Overview
+This project demonstrates the difference between a *Chatbot* (which provides information) and an *Agent* (which performs work). 
+
+The Agent uses a *Think-Act-Observe* loop to:
+1. Identify missing information (Weather, Currency).
+2. Use external "Tools" (APIs) to find real-world facts.
+3. Synthesise a helpful, grounded response for the user.
+
+* Features
+- *Gemini Reasoning:* Utilises ~thinking_level="MEDIUM"~ to show the Agent's internal logic.
+- *Zero-Key APIs:* Uses =wttr.in= and =frankfurter.dev= (no sign-up required for these tools).
+- *Terminal UI:* Colour-coded output for "Thoughts," "Actions," and "Results."
+- *Streamlined Stack:* Built entirely with Python 3.14 and the ~google-genai~ SDK.
+
+* Prerequisites
+- *Python 3.14+* (Installed via Homebrew)
+- *Google AI Studio API Key* (Stored in a =.env= file)
+
+* Installation
+Set up your environment using your preferred shell (Fish/Zsh):
+
+#+begin_src fish
+# Create and activate virtual environment
+python -m venv venv
+source venv/bin/activate.fish
+
+# Install dependencies
+pip install -r requirements.txt
+#+end_src
+
+* Configuration
+Create a =.env= file in the root directory:
+#+begin_src text
+GEMINI_API_KEY=your_api_key_here
+#+end_src
+
+* Usage
+** Terminal Execution
+There are 3 programs available to run:
+- ~hello-world.py~: A simple one way chat
+- ~chat-bot.py~: A simple chat-bot with history
+- ~agent.py~: An agent used to plan a holiday destination
+
+Run the agent directly from your terminal:
+#+begin_src bash
+python agent.py
+#+end_src
